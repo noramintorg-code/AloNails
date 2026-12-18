@@ -810,23 +810,23 @@ ul {
     }
 }
 
-/* ===== MODO NOCHE ===== */
+/* ===== MODO NOCHE - OBSIDIANA EDITORIAL ===== */
 [data-theme="dark"] {
-    --bg-primary: #17130E;
-    --bg-surface: #221B14;
-    --bg-surface-alt: #2C2319;
+    --bg-primary: #0E0E0F;
+    --bg-surface: #161618;
+    --bg-surface-alt: #1E1E21;
 
-    --text-primary: #F2EFEA;
-    --text-secondary: #D1CDCA;
-    --text-muted: #C6B89F;
+    --text-primary: #F5F3EF;
+    --text-secondary: #C7C5C0;
+    --text-muted: #9E9A93;
 
-    --accent-primary: #C6B89F;
-    --accent-secondary: #938774;
-    --accent-soft: #645035;
-    --border-dark: #3a2f22;
+    --accent-primary: #D4BFA8;
+    --accent-secondary: #B09F8C;
+    --accent-soft: #252426;
+    --border-dark: #2A2A2E;
 
-    --shadow-soft: 0 20px 50px -12px rgba(0, 0, 0, 0.55);
-    --shadow-hover: 0 28px 60px -10px rgba(0, 0, 0, 0.75);
+    --shadow-soft: 0 20px 50px -12px rgba(0, 0, 0, 0.70);
+    --shadow-hover: 0 28px 60px -10px rgba(0, 0, 0, 0.85);
 
     /* Reasigna las variables base para que todo lo que ya las usa cambie solo */
     --color-white: var(--bg-primary);
@@ -844,7 +844,7 @@ body, .site-header, .hero-section, .about-section, .gallery-section,
 [data-theme="dark"] body { background-color: var(--bg-primary); color: var(--text-primary); }
 
 /* Anuncio y header */
-[data-theme="dark"] .announcement-bar { background-color: var(--accent-primary); color: #17130E; }
+[data-theme="dark"] .announcement-bar { background-color: var(--bg-surface-alt); color: var(--text-primary); border-bottom: 1px solid var(--border-dark); }
 [data-theme="dark"] .site-header { background-color: var(--bg-primary); border-bottom-color: var(--border-dark); }
 [data-theme="dark"] .nav-list a::after { background-color: var(--accent-primary); }
 [data-theme="dark"] .main-nav { border-top-color: var(--border-dark); }
@@ -853,16 +853,16 @@ body, .site-header, .hero-section, .about-section, .gallery-section,
 [data-theme="dark"] .hero-section { background-color: var(--bg-surface); }
 [data-theme="dark"] .hero-display-title {
     color: var(--text-primary);
-    text-shadow: 0 2px 24px rgba(23, 19, 14, 0.85);
+    text-shadow: 0 2px 24px rgba(0, 0, 0, 0.85);
 }
 [data-theme="dark"] .hero-rule { background-color: var(--accent-primary); }
-[data-theme="dark"] .hero-model-img { filter: contrast(1.02) saturate(0.92) brightness(0.9); }
+[data-theme="dark"] .hero-model-img { filter: contrast(1.03) saturate(0.92) brightness(0.9); }
 
 /* Botones */
 [data-theme="dark"] .btn-primary {
     background-color: var(--accent-primary);
     border-color: var(--accent-primary);
-    color: #17130E;
+    color: #0E0E0F;
 }
 [data-theme="dark"] .btn-primary:hover {
     background-color: transparent;
@@ -878,7 +878,7 @@ body, .site-header, .hero-section, .about-section, .gallery-section,
 }
 [data-theme="dark"] .btn-outline-dark:hover {
     background-color: var(--accent-primary);
-    color: #17130E;
+    color: #0E0E0F;
 }
 
 /* Nosotros */
@@ -908,7 +908,7 @@ body, .site-header, .hero-section, .about-section, .gallery-section,
 [data-theme="dark"] .gallery-arrow:hover:not(:disabled) {
     background-color: var(--accent-primary);
     border-color: var(--accent-primary);
-    color: #17130E;
+    color: #0E0E0F;
 }
 
 /* Reseñas */

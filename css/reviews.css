@@ -1,0 +1,190 @@
+/* =====================================================
+   RESEÑAS (index) — skeletons, formulario y "Ver más"
+   Reutiliza .auth-modal / .auth-field / .auth-input de auth-modal.css
+===================================================== */
+
+/* ===== Skeleton ===== */
+.skeleton {
+    position: relative;
+    overflow: hidden;
+    background-color: #ebe9e4;
+    border-radius: 8px;
+}
+
+.skeleton::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.65), transparent);
+    animation: skeleton-shimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes skeleton-shimmer {
+    100% { transform: translateX(100%); }
+}
+
+.sk-stars { width: 92px; height: 14px; }
+.sk-lines { display: flex; flex-direction: column; gap: 10px; flex-grow: 1; }
+.sk-line { height: 12px; border-radius: 6px; }
+.sk-line.short { width: 60%; }
+.sk-name { width: 45%; }
+.sk-date { width: 60%; height: 10px; }
+
+[data-theme="dark"] .skeleton { background-color: var(--bg-surface-alt); }
+[data-theme="dark"] .skeleton::after {
+    background: linear-gradient(90deg, transparent, rgba(198, 184, 159, 0.14), transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .skeleton::after { animation: none; }
+}
+
+/* ===== Estados vacío / error ===== */
+.reviews-state {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    padding: 48px 20px;
+    border: 1px dashed #d9d6cf;
+    border-radius: 20px;
+    text-align: center;
+    font-size: 14px;
+    line-height: 1.8;
+    color: #555555;
+}
+
+.reviews-state .btn-link-underline {
+    background: none;
+    border: 0;
+    border-bottom: 1px solid var(--color-text);
+    cursor: pointer;
+    font-family: var(--font-main);
+}
+
+[data-theme="dark"] .reviews-state { border-color: var(--border-dark); color: var(--text-secondary); }
+
+/* Textos largos no rompen la tarjeta */
+.review-comment,
+.review-author { overflow-wrap: anywhere; }
+
+[hidden] { display: none !important; }
+
+/* ===== Formulario de reseña ===== */
+.rv-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.rv-optional {
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
+    color: #777777;
+}
+
+.rv-legend {
+    float: none;
+    width: auto;
+    margin: 0 0 8px;
+    padding: 0;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+fieldset.auth-field { border: 0; padding: 0; min-width: 0; }
+
+/* Estrellas: el DOM va de 5 a 1 y row-reverse las muestra de 1 a 5 */
+.star-input {
+    display: inline-flex;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    gap: 4px;
+}
+
+.star-input input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.auth-field .star-input label {
+    font-size: 32px;
+    line-height: 1;
+    letter-spacing: 0;
+    text-transform: none;
+    color: #d3d0c8;
+    cursor: pointer;
+    transition: color 0.15s ease, transform 0.15s ease;
+}
+
+.auth-field .star-input label:hover { transform: scale(1.1); }
+
+.star-input input:checked ~ label,
+.star-input label:hover,
+.star-input label:hover ~ label { color: #141414; }
+
+.star-input input:focus-visible + label {
+    outline: 2px solid #000000;
+    outline-offset: 3px;
+    border-radius: 6px;
+}
+
+.rv-counter {
+    align-self: flex-end;
+    font-size: 11px;
+    color: #777777;
+}
+
+textarea.auth-input { resize: vertical; line-height: 1.7; min-height: 110px; }
+
+/* Campo trampa anti-bots */
+.rv-hp {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+/* ===== Modal "Todas las reseñas" ===== */
+.reviews-all-modal .modal-dialog { max-width: 640px; }
+
+.reviews-all-modal .modal-title span {
+    font-size: 0.8em;
+    font-weight: 500;
+    color: #777777;
+}
+
+.reviews-all-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.reviews-all-modal .modal-footer .btn-outline-dark {
+    width: 100%;
+    margin: 0;
+}
+
+/* ===== Modo noche ===== */
+[data-theme="dark"] .rv-optional,
+[data-theme="dark"] .rv-counter,
+[data-theme="dark"] .reviews-all-modal .modal-title span { color: var(--text-muted); }
+
+[data-theme="dark"] .auth-field .star-input label { color: #5b4b36; }
+[data-theme="dark"] .star-input input:checked ~ label,
+[data-theme="dark"] .star-input label:hover,
+[data-theme="dark"] .star-input label:hover ~ label { color: var(--accent-primary); }
+[data-theme="dark"] .star-input input:focus-visible + label { outline-color: var(--accent-primary); }
+
+[data-theme="dark"] .reviews-all-modal .modal-content { background-color: var(--bg-primary); }
+
+@media (max-width: 640px) {
+    .rv-row { grid-template-columns: 1fr; gap: 0; }
+}

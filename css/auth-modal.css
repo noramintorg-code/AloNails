@@ -1,0 +1,147 @@
+/* ===== Modal de inicio de sesión ===== */
+.auth-modal .modal-content {
+    font-family: var(--font-main);
+    border: none;
+    border-radius: 20px;
+    background-color: #ffffff;
+    color: #1a1a1a;
+}
+
+.auth-modal .modal-header,
+.auth-modal .modal-footer {
+    border-color: #ececec;
+    padding: 24px 32px;
+}
+
+.auth-modal .modal-title {
+    font-size: 1.4rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.auth-modal .modal-body { padding: 28px 32px; }
+
+.auth-intro {
+    font-size: 14px;
+    line-height: 1.8;
+    color: #555555;
+    margin-bottom: 24px;
+}
+
+.auth-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.auth-field label {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.auth-input-wrap { position: relative; }
+
+.auth-input {
+    width: 100%;
+    font-family: var(--font-main);
+    font-size: 14px;
+    color: #1a1a1a;
+    background-color: #ffffff;
+    border: 1px solid #dcd9d2;
+    border-radius: 12px;
+    padding: 14px 16px;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+.auth-input-wrap .auth-input { padding-right: 52px; }
+.auth-input:focus { border-color: #000000; }
+.auth-input:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.auth-toggle {
+    position: absolute;
+    right: 6px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    padding: 8px 10px;
+    font-size: 18px;
+    color: #555555;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.auth-message {
+    font-size: 13px;
+    line-height: 1.6;
+    padding: 12px 14px;
+    border-radius: 12px;
+    margin: 0;
+}
+
+.auth-message.error   { background-color: #fbeceb; color: #8f1d16; }
+.auth-message.success { background-color: #e6efe4; color: #2f5a35; }
+.auth-message.info    { background-color: #f1efec; color: #444444; }
+
+.auth-modal .modal-footer .btn-primary {
+    width: 100%;
+    margin: 0;
+    cursor: pointer;
+    font-family: var(--font-main);
+}
+
+.auth-modal .btn-primary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Modo noche */
+[data-theme="dark"] .auth-modal .modal-content {
+    background-color: var(--bg-surface);
+    color: var(--text-primary);
+}
+
+[data-theme="dark"] .auth-modal .modal-header,
+[data-theme="dark"] .auth-modal .modal-footer { border-color: var(--border-dark); }
+
+[data-theme="dark"] .auth-intro { color: var(--text-secondary); }
+
+[data-theme="dark"] .auth-input {
+    background-color: var(--bg-primary);
+    border-color: var(--border-dark);
+    color: var(--text-primary);
+}
+
+[data-theme="dark"] .auth-input:focus { border-color: var(--accent-primary); }
+[data-theme="dark"] .auth-toggle { color: var(--text-muted); }
+
+[data-theme="dark"] .auth-message.error   { background-color: #3a1f1c; color: #f0a39c; }
+[data-theme="dark"] .auth-message.success { background-color: #263224; color: #a9d1a3; }
+[data-theme="dark"] .auth-message.info    { background-color: var(--bg-surface-alt); color: var(--text-secondary); }
+
+[data-theme="dark"] .auth-modal .btn-close { filter: invert(1) grayscale(100%) brightness(200%); }
+
+@media (max-width: 640px) {
+    .auth-modal .modal-header,
+    .auth-modal .modal-footer { padding: 20px; }
+    .auth-modal .modal-body { padding: 24px 20px; }
+}
+
+/* El <form> envuelve body + footer: debe participar del flex del modal
+   para que .modal-body (modal-dialog-scrollable) pueda hacer scroll */
+.auth-modal .modal-content > form {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+.auth-modal .modal-body {
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+}

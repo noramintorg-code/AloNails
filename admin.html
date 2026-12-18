@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel admin | AloNails</title>
+    <meta name="robots" content="noindex, nofollow">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Reutiliza variables, botones y modo noche del sitio -->
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin-body">
+
+    <!-- ===== Sidebar ===== -->
+    <aside class="admin-sidebar" id="admin-sidebar">
+        <div class="sidebar-brand">
+            <a href="index.html" aria-label="Ir al sitio">
+                <img src="img/AloNails-logo.png" alt="AloNails Logo">
+            </a>
+            <span class="sidebar-tag">Panel admin</span>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="Secciones del panel">
+            <button class="sidebar-link active" data-section="portafolio" type="button">
+                <i class="ph ph-images"></i> Portafolio
+            </button>
+            <button class="sidebar-link" data-section="anuncio" type="button">
+                <i class="ph ph-megaphone"></i> Barra de anuncios
+            </button>
+            <button class="sidebar-link" data-section="resenas" type="button">
+                <i class="ph ph-chat-circle-text"></i> Reseñas
+            </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="index.html" class="sidebar-link">
+                <i class="ph ph-arrow-square-out"></i> Ver sitio
+            </a>
+            <button class="sidebar-link" id="themeToggle" type="button" title="Modo Noche">
+                <i class="ph ph-moon"></i> <span id="themeLabel">Modo noche</span>
+            </button>
+            <button class="sidebar-link" id="logout-btn" type="button">
+                <i class="ph ph-sign-out"></i> <span id="logout-label">Cerrar sesión</span>
+            </button>
+        </div>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <!-- ===== Contenido ===== -->
+    <div class="admin-main">
+        <header class="admin-topbar">
+            <button class="icon-btn mobile-only" id="sidebar-open" type="button" aria-label="Abrir menú">
+                <i class="ph ph-list" style="font-size:24px"></i>
+            </button>
+            <p class="topbar-hello">Hola, <strong>Alondra</strong></p>
+            <span class="topbar-avatar" aria-hidden="true">A</span>
+        </header>
+
+        <main class="admin-content">
+
+            <!-- ===================== PORTAFOLIO ===================== -->
+            <section class="admin-section active" id="sec-portafolio" aria-labelledby="t-portafolio">
+                <div class="section-head">
+                    <div>
+                        <h1 class="section-title" id="t-portafolio">Portafolio</h1>
+                        <p class="section-sub">Los trabajos que se muestran en la galería del sitio.</p>
+                    </div>
+                    <button class="btn-primary" type="button" data-bs-toggle="modal" data-bs-target="#workModal" data-mode="new">
+                        <i class="ph ph-plus"></i>&nbsp; Agregar trabajo
+                    </button>
+                </div>
+
+                <div class="toolbar">
+                    <label class="search-field">
+                        <i class="ph ph-magnifying-glass"></i>
+                        <input type="search" placeholder="Buscar por nombre" aria-label="Buscar trabajo">
+                    </label>
+                    <select class="field-select" aria-label="Filtrar por técnica">
+                        <option>Todas las técnicas</option>
+                        <option>Soft Gel</option>
+                        <option>Rubber Base</option>
+                        <option>Manicura Rusa</option>
+                        <option>Acrigel</option>
+                    </select>
+                </div>
+
+                <div class="work-grid">
+                    <article class="work-card">
+                        <div class="work-img">
+                            <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=600&q=80" alt="Wild Chocolate Gloss">
+                        </div>
+                        <div class="work-info">
+                            <div>
+                                <h3 class="work-title">Wild Chocolate Gloss</h3>
+                                <p class="work-meta">2026 — Soft Gel</p>
+                            </div>
+                            <div class="row-actions">
+                                <button class="action-btn" type="button" aria-label="Editar Wild Chocolate Gloss" data-bs-toggle="modal" data-bs-target="#workModal" data-mode="edit" data-name="Wild Chocolate Gloss"><i class="ph ph-pencil-simple"></i></button>
+                                <button class="action-btn danger" type="button" aria-label="Eliminar Wild Chocolate Gloss" data-bs-toggle="modal" data-bs-target="#deleteModal" data-name="Wild Chocolate Gloss" data-kind="trabajo"><i class="ph ph-trash"></i></button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="work-card">
+                        <div class="work-img">
+                            <img src="https://images.unsplash.com/photo-1519014816548-bf5fe059798b?auto=format&fit=crop&w=600&q=80" alt="Forgotten Gold French">
+                        </div>
+                        <div class="work-info">
+                            <div>
+                                <h3 class="work-title">Forgotten Gold French</h3>
+                                <p class="work-meta">2026 — Rubber Base</p>
+                            </div>
+                            <div class="row-actions">
+                                <button class="action-btn" type="button" aria-label="Editar Forgotten Gold French" data-bs-toggle="modal" data-bs-target="#workModal" data-mode="edit" data-name="Forgotten Gold French"><i class="ph ph-pencil-simple"></i></button>
+                                <button class="action-btn danger" type="button" aria-label="Eliminar Forgotten Gold French" data-bs-toggle="modal" data-bs-target="#deleteModal" data-name="Forgotten Gold French" data-kind="trabajo"><i class="ph ph-trash"></i></button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="work-card is-hidden">
+                        <div class="work-img">
+                            <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=600&q=80" alt="Free Reign Milky">
+                            <span class="badge-state">Oculto</span>
+                        </div>
+                        <div class="work-info">
+                            <div>
+                                <h3 class="work-title">Free Reign Milky</h3>
+                                <p class="work-meta">2026 — Manicura Rusa</p>
+                            </div>
+                            <div class="row-actions">
+                                <button class="action-btn" type="button" aria-label="Editar Free Reign Milky" data-bs-toggle="modal" data-bs-target="#workModal" data-mode="edit" data-name="Free Reign Milky"><i class="ph ph-pencil-simple"></i></button>
+                                <button class="action-btn danger" type="button" aria-label="Eliminar Free Reign Milky" data-bs-toggle="modal" data-bs-target="#deleteModal" data-name="Free Reign Milky" data-kind="trabajo"><i class="ph ph-trash"></i></button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="work-card">
+                        <div class="work-img">
+                            <img src="https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&fit=crop&w=600&q=80" alt="Glazed Pearl Almond">
+                        </div>
+                        <div class="work-info">
+                            <div>
+                                <h3 class="work-title">Glazed Pearl Almond</h3>
+                                <p class="work-meta">2026 — Acrigel</p>
+                            </div>
+                            <div class="row-actions">
+                                <button class="action-btn" type="button" aria-label="Editar Glazed Pearl Almond" data-bs-toggle="modal" data-bs-target="#workModal" data-mode="edit" data-name="Glazed Pearl Almond"><i class="ph ph-pencil-simple"></i></button>
+                                <button class="action-btn danger" type="button" aria-label="Eliminar Glazed Pearl Almond" data-bs-toggle="modal" data-bs-target="#deleteModal" data-name="Glazed Pearl Almond" data-kind="trabajo"><i class="ph ph-trash"></i></button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <button class="work-add" type="button" data-bs-toggle="modal" data-bs-target="#workModal" data-mode="new">
+                        <i class="ph ph-plus-circle"></i>
+                        <span>Agregar trabajo</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- ===================== ANUNCIO ===================== -->
+            <section class="admin-section" id="sec-anuncio" aria-labelledby="t-anuncio">
+                <div class="section-head">
+                    <div>
+                        <h1 class="section-title" id="t-anuncio">Barra de anuncios</h1>
+                        <p class="section-sub">La franja que aparece arriba del menú. Úsala para promociones o avisos.</p>
+                    </div>
+                </div>
+
+                <div class="panel-card preview-card">
+                    <p class="panel-label">Así se ve en tu sitio</p>
+                    <div class="announcement-bar preview-bar" id="announce-preview">
+                        <p id="announce-preview-text">PROMOCIÓN DE TEMPORADA: 20% OFF EN TU PRIMER SET | ¡AGENDA TU CITA ESTA SEMANA!</p>
+                    </div>
+                </div>
+
+                <div class="panel-card">
+                    <div class="switch-row">
+                        <div>
+                            <h2 class="panel-title">Mostrar barra de anuncios</h2>
+                            <p class="panel-help">Si la apagas, la barra desaparece del sitio pero tu texto se conserva.</p>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" id="announce-active" checked aria-label="Mostrar barra de anuncios">
+                            <span class="switch-track"></span>
+                        </label>
+                    </div>
+
+                    <div class="form-grid" id="announce-form">
+                        <div class="field full">
+                            <label for="announce-text">Texto del anuncio</label>
+                            <textarea id="announce-text" rows="3" maxlength="120">Promoción de temporada: 20% off en tu primer set | ¡Agenda tu cita esta semana!</textarea>
+                            <span class="field-count"><span id="announce-count">0</span> / 120</span>
+                        </div>
+                        <div class="field">
+                            <label for="announce-link">Enlace (opcional)</label>
+                            <input type="text" id="announce-link" placeholder="#cotizar o https://…">
+                        </div>
+                        <div class="field">
+                            <label for="announce-end">Ocultar automáticamente el (opcional)</label>
+                            <input type="date" id="announce-end">
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button class="btn-outline-dark" type="button">Descartar cambios</button>
+                        <button class="btn-primary" type="button">Guardar anuncio</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===================== RESEÑAS ===================== -->
+            <section class="admin-section" id="sec-resenas" aria-labelledby="t-resenas">
+                <div class="section-head">
+                    <div>
+                        <h1 class="section-title" id="t-resenas">Reseñas</h1>
+                        <p class="section-sub">Revisa, edita u oculta lo que escriben tus clientas.</p>
+                    </div>
+                </div>
+
+                <div class="toolbar">
+                    <div class="tabs" role="tablist" aria-label="Filtrar por estado">
+                        <button class="tab active" type="button" role="tab" data-status="all">Todas <span id="count-all">0</span></button>
+                        <button class="tab" type="button" role="tab" data-status="visible">Visibles <span id="count-visible">0</span></button>
+                        <button class="tab" type="button" role="tab" data-status="hidden">Ocultas <span id="count-hidden">0</span></button>
+                    </div>
+                    <div class="toolbar-group">
+                        <select class="field-select" id="review-stars-filter" aria-label="Filtrar por estrellas">
+                            <option value="all">Todas las estrellas</option>
+                            <option value="5">5 estrellas</option>
+                            <option value="4">4 estrellas</option>
+                            <option value="3">3 estrellas</option>
+                            <option value="2">2 estrellas</option>
+                            <option value="1">1 estrella</option>
+                        </select>
+                        <label class="search-field">
+                            <i class="ph ph-magnifying-glass"></i>
+                            <input type="search" id="review-search" placeholder="Buscar por nombre o comentario" aria-label="Buscar reseña">
+                        </label>
+                    </div>
+                </div>
+
+                <div class="review-list" id="review-list" aria-live="polite" aria-busy="true"></div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- ===================== MODAL: Agregar / editar trabajo ===================== -->
+    <div class="modal fade admin-modal" id="workModal" tabindex="-1" aria-labelledby="workModalTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title" id="workModalTitle">Agregar trabajo</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="form-grid">
+                        <div class="field full">
+                            <label>Foto</label>
+                            <label class="dropzone" for="work-photo">
+                                <i class="ph ph-image-square"></i>
+                                <strong>Elige una foto o arrástrala aquí</strong>
+                                <span>JPG, PNG o WebP · máximo 5 MB</span>
+                                <input type="file" id="work-photo" accept="image/*" hidden>
+                            </label>
+                        </div>
+                        <div class="field full">
+                            <label for="work-name">Nombre del set</label>
+                            <input type="text" id="work-name" placeholder="Ej. Glazed Pearl Almond">
+                        </div>
+                        <div class="field">
+                            <label for="work-tech">Técnica</label>
+                            <select id="work-tech">
+                                <option>Soft Gel</option>
+                                <option>Rubber Base</option>
+                                <option>Manicura Rusa</option>
+                                <option>Acrigel</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="work-year">Año</label>
+                            <input type="number" id="work-year" value="2026" min="2019" max="2100">
+                        </div>
+                        <div class="field full">
+                            <div class="switch-row compact">
+                                <div>
+                                    <strong>Mostrar en la galería</strong>
+                                    <p class="panel-help">Apágalo para guardarlo sin publicarlo.</p>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox" checked aria-label="Mostrar en la galería">
+                                    <span class="switch-track"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-outline-dark" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn-primary" id="workSaveBtn">Guardar trabajo</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================== MODAL: Editar reseña ===================== -->
+    <div class="modal fade admin-modal" id="reviewModal" tabindex="-1" aria-labelledby="reviewModalTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title" id="reviewModalTitle">Editar reseña</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="form-grid">
+                        <div class="field">
+                            <label for="rev-first">Nombre</label>
+                            <input type="text" id="rev-first" maxlength="40">
+                        </div>
+                        <div class="field">
+                            <label for="rev-last">Apellido (opcional)</label>
+                            <input type="text" id="rev-last" maxlength="40">
+                        </div>
+                        <div class="field full">
+                            <label for="rev-stars">Calificación</label>
+                            <select id="rev-stars">
+                                <option value="5">5 estrellas</option>
+                                <option value="4">4 estrellas</option>
+                                <option value="3">3 estrellas</option>
+                                <option value="2">2 estrellas</option>
+                                <option value="1">1 estrella</option>
+                            </select>
+                        </div>
+                        <div class="field full">
+                            <label for="rev-comment">Comentario</label>
+                            <textarea id="rev-comment" rows="5" maxlength="500"></textarea>
+                        </div>
+                    </div>
+                    <p class="form-msg" id="rev-message" role="alert" hidden></p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-outline-dark" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn-primary" id="rev-save">Guardar cambios</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================== MODAL: Confirmar eliminación ===================== -->
+    <div class="modal fade admin-modal" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-sm-custom">
+            <div class="modal-content">
+                <div class="modal-body delete-body">
+                    <span class="delete-icon"><i class="ph ph-trash"></i></span>
+                    <h2 class="modal-title" id="deleteModalTitle">¿Eliminar <span id="delete-kind">trabajo</span>?</h2>
+                    <p class="panel-help">Vas a eliminar <strong id="delete-name"></strong>. Esta acción no se puede deshacer.</p>
+                </div>
+                <div class="modal-footer center">
+                    <button type="button" class="btn-outline-dark" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn-danger-solid" id="delete-confirm">Sí, eliminar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/db.js"></script>
+    <script src="js/admin.js"></script>
+    <script src="js/admin-reviews.js"></script>
+</body>
+</html>
