@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Panel admin | AloNails</title>
     <meta name="robots" content="noindex, nofollow">
 
@@ -18,7 +18,7 @@
 </head>
 <body class="admin-body">
 
-    <!-- ===== Sidebar ===== -->
+    <!-- ===== Sidebar (Laptop / Tablet Drawer / Menú completo en Móvil) ===== -->
     <aside class="admin-sidebar" id="admin-sidebar">
         <div class="sidebar-brand">
             <a href="index.html" aria-label="Ir al sitio">
@@ -28,14 +28,31 @@
         </div>
 
         <nav class="sidebar-nav" aria-label="Secciones del panel">
-            <button class="sidebar-link active" data-section="portafolio" type="button">
+            <span class="sidebar-group-label">Principal</span>
+            <button class="sidebar-link active" data-section="dashboard" type="button">
+                <i class="ph ph-squares-four"></i> Dashboard
+            </button>
+            <button class="sidebar-link" data-section="agendas" type="button">
+                <i class="ph ph-calendar-dots"></i> Agendas
+            </button>
+            <button class="sidebar-link" data-section="cotizaciones" type="button">
+                <i class="ph ph-calculator"></i> Cotizaciones
+            </button>
+
+            <span class="sidebar-group-label">Contenido del sitio</span>
+            <button class="sidebar-link" data-section="portafolio" type="button">
                 <i class="ph ph-images"></i> Portafolio
+            </button>
+            <button class="sidebar-link" data-section="resenas" type="button">
+                <i class="ph ph-chat-circle-text"></i> Reseñas
             </button>
             <button class="sidebar-link" data-section="anuncio" type="button">
                 <i class="ph ph-megaphone"></i> Barra de anuncios
             </button>
-            <button class="sidebar-link" data-section="resenas" type="button">
-                <i class="ph ph-chat-circle-text"></i> Reseñas
+
+            <span class="sidebar-group-label">Sistema</span>
+            <button class="sidebar-link" data-section="configuracion" type="button">
+                <i class="ph ph-gear-six"></i> Configuración
             </button>
         </nav>
 
@@ -56,17 +73,132 @@
     <!-- ===== Contenido ===== -->
     <div class="admin-main">
         <header class="admin-topbar">
-            <button class="icon-btn mobile-only" id="sidebar-open" type="button" aria-label="Abrir menú">
-                <i class="ph ph-list" style="font-size:24px"></i>
+            <button class="icon-btn tablet-mobile-only" id="sidebar-open" type="button" aria-label="Abrir menú">
+                <i class="ph ph-list"></i>
             </button>
-            <p class="topbar-hello">Hola, <strong>Alondra</strong></p>
-            <span class="topbar-avatar" aria-hidden="true">A</span>
+            <div class="topbar-meta">
+                <p class="topbar-hello">Hola, <strong>Alondra</strong></p>
+            </div>
+            <button class="topbar-avatar" type="button" data-section="configuracion" aria-label="Ir a configuración">A</button>
         </header>
 
         <main class="admin-content">
 
+            <!-- ===================== DASHBOARD (INICIO POR DEFECTO) ===================== -->
+            <section class="admin-section active" id="sec-dashboard" aria-labelledby="t-dashboard">
+                <div class="section-head">
+                    <div>
+                        <h1 class="section-title" id="t-dashboard">Dashboard</h1>
+                        <p class="section-sub">Vista rápida de tu estudio: citas, cotizaciones y actividad reciente.</p>
+                    </div>
+                </div>
+
+                <!-- KPIs ejecutivos -->
+                <div class="kpi-grid">
+                    <button class="kpi-card" type="button" data-section="agendas">
+                        <span class="kpi-icon"><i class="ph ph-calendar-check"></i></span>
+                        <span class="kpi-label">Citas esta semana</span>
+                        <strong class="kpi-value" id="kpi-agendas">0</strong>
+                        <span class="kpi-foot">Ver agenda <i class="ph ph-arrow-right"></i></span>
+                    </button>
+
+                    <button class="kpi-card" type="button" data-section="cotizaciones">
+                        <span class="kpi-icon"><i class="ph ph-calculator"></i></span>
+                        <span class="kpi-label">Cotizaciones pendientes</span>
+                        <strong class="kpi-value" id="kpi-cotizaciones">0</strong>
+                        <span class="kpi-foot">Responder <i class="ph ph-arrow-right"></i></span>
+                    </button>
+
+                    <button class="kpi-card" type="button" data-section="portafolio">
+                        <span class="kpi-icon"><i class="ph ph-images"></i></span>
+                        <span class="kpi-label">Sets en portafolio</span>
+                        <strong class="kpi-value" id="kpi-portafolio">4</strong>
+                        <span class="kpi-foot">Administrar <i class="ph ph-arrow-right"></i></span>
+                    </button>
+
+                    <button class="kpi-card" type="button" data-section="resenas">
+                        <span class="kpi-icon"><i class="ph ph-star"></i></span>
+                        <span class="kpi-label">Reseñas visibles</span>
+                        <strong class="kpi-value" id="kpi-resenas">0</strong>
+                        <span class="kpi-foot">Revisar <i class="ph ph-arrow-right"></i></span>
+                    </button>
+                </div>
+
+                    <div class="panel-card full-width">
+                        <div class="panel-head-inline">
+                            <h2 class="panel-title">Próximas citas</h2>
+                            <button class="link-subtle" type="button" data-section="agendas">Ver todas</button>
+                        </div>
+                        <div class="empty-state compact">
+                            <i class="ph ph-calendar-blank"></i>
+                            <p>Aún no hay citas registradas para hoy.</p>
+                        </div>
+                    </div>
+          
+
+            
+            </section>
+
+            <!-- ===================== AGENDAS ===================== -->
+            <section class="admin-section" id="sec-agendas" aria-labelledby="t-agendas">
+                <div class="section-head">
+                    <div>
+                        <h1 class="section-title" id="t-agendas">Agendas</h1>
+                        <p class="section-sub">Controla tus citas confirmadas, horarios y recordatorios.</p>
+                    </div>
+                </div>
+
+                <div class="toolbar">
+                    <div class="tabs" role="tablist" aria-label="Filtrar citas">
+                        <button class="tab active" type="button" role="tab" data-agenda-filter="today">Hoy</button>
+                        <button class="tab" type="button" role="tab" data-agenda-filter="upcoming">Próximas</button>
+                        <button class="tab" type="button" role="tab" data-agenda-filter="done">Completadas</button>
+                    </div>
+                    <label class="search-field">
+                        <i class="ph ph-magnifying-glass"></i>
+                        <input type="search" id="agenda-search" placeholder="Buscar clienta o servicio" aria-label="Buscar cita">
+                    </label>
+                </div>
+
+                <div class="review-list" id="agenda-list">
+                    <div class="empty-state">
+                        <i class="ph ph-calendar-dots"></i>
+                        <p>Aquí aparecerán las citas de tu agenda conectadas a Supabase.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===================== COTIZACIONES ===================== -->
+            <section class="admin-section" id="sec-cotizaciones" aria-labelledby="t-cotizaciones">
+                <div class="section-head">
+                    <div>
+                        <h1 class="section-title" id="t-cotizaciones">Cotizaciones</h1>
+                        <p class="section-sub">Solicitudes enviadas desde el cotizador del sitio.</p>
+                    </div>
+                </div>
+
+                <div class="toolbar">
+                    <div class="tabs" role="tablist" aria-label="Filtrar cotizaciones">
+                        <button class="tab active" type="button" role="tab" data-quote-filter="all">Todas</button>
+                        <button class="tab" type="button" role="tab" data-quote-filter="pending">Pendientes</button>
+                        <button class="tab" type="button" role="tab" data-quote-filter="answered">Respondidas</button>
+                    </div>
+                    <label class="search-field">
+                        <i class="ph ph-magnifying-glass"></i>
+                        <input type="search" id="quote-search" placeholder="Buscar por clienta o técnica" aria-label="Buscar cotización">
+                    </label>
+                </div>
+
+                <div class="review-list" id="quotes-list">
+                    <div class="empty-state">
+                        <i class="ph ph-calculator"></i>
+                        <p>No hay cotizaciones pendientes por revisar.</p>
+                    </div>
+                </div>
+            </section>
+
             <!-- ===================== PORTAFOLIO ===================== -->
-            <section class="admin-section active" id="sec-portafolio" aria-labelledby="t-portafolio">
+            <section class="admin-section" id="sec-portafolio" aria-labelledby="t-portafolio">
                 <div class="section-head">
                     <div>
                         <h1 class="section-title" id="t-portafolio">Portafolio</h1>
@@ -249,9 +381,64 @@
                 <div class="review-list" id="review-list" aria-live="polite" aria-busy="true"></div>
             </section>
 
+            <!-- ===================== CONFIGURACIÓN ===================== -->
+            <section class="admin-section" id="sec-configuracion" aria-labelledby="t-configuracion">
+                <div class="section-head">
+                    <div>
+                        <h1 class="section-title" id="t-configuracion">Configuración</h1>
+                        <p class="section-sub">Preferencias generales del estudio, horarios y apariencia del panel.</p>
+                    </div>
+                </div>
+
+                <div class="panel-card">
+                    <h2 class="panel-title">Datos del estudio</h2>
+                    <p class="panel-help" style="margin-bottom: 20px;">Información usada en el sitio y en respuestas de cotización.</p>
+                    <div class="form-grid">
+                        <div class="field">
+                            <label for="cfg-studio">Nombre del estudio</label>
+                            <input type="text" id="cfg-studio" value="AloNails">
+                        </div>
+                        <div class="field">
+                            <label for="cfg-whatsapp">WhatsApp de citas</label>
+                            <input type="text" id="cfg-whatsapp" placeholder="+52 ...">
+                        </div>
+                        <div class="field full">
+                            <label for="cfg-hours">Horario de atención</label>
+                            <input type="text" id="cfg-hours" placeholder="Ej. Lun – Sáb · 10:00 a 19:00">
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button class="btn-primary" type="button" id="cfg-save">Guardar configuración</button>
+                    </div>
+                </div>
+            </section>
+
         </main>
     </div>
 
+    <!-- ===== Barra inferior estilo App Móvil (solo teléfonos) ===== -->
+    <nav class="mobile-tabbar" aria-label="Navegación móvil">
+        <button class="tabbar-item active" data-section="dashboard" type="button">
+            <i class="ph ph-squares-four"></i>
+            <span>Inicio</span>
+        </button>
+        <button class="tabbar-item" data-section="agendas" type="button">
+            <i class="ph ph-calendar-dots"></i>
+            <span>Agendas</span>
+        </button>
+        <button class="tabbar-item" data-section="cotizaciones" type="button">
+            <i class="ph ph-calculator"></i>
+            <span>Cotizar</span>
+        </button>
+        <button class="tabbar-item" data-section="portafolio" type="button">
+            <i class="ph ph-images"></i>
+            <span>Galería</span>
+        </button>
+        <button class="tabbar-item" id="tabbar-more" type="button" aria-label="Más opciones">
+            <i class="ph ph-dots-three-circle"></i>
+            <span>Más</span>
+        </button>
+    </nav>
     <!-- ===================== MODAL: Agregar / editar trabajo ===================== -->
     <div class="modal fade admin-modal" id="workModal" tabindex="-1" aria-labelledby="workModalTitle" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
